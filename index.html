@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psycho Ads - Links</title>
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- General Styles --- */
+        :root {
+            --primary-color: #f50057;
+            --button-color: #ffffff;
+            --text-color: #333;
+            --light-text-color: #fff;
+            --border-radius-full: 50px;
+            --border-radius-medium: 15px;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            width: 100%;
+            max-width: 680px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* --- Header [UPDATED] --- */
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            height: 60px; /* Adjusted height for text */
+        }
+        
+        /* --- Brand Name Style [NEW] --- */
+        .brand-name {
+            font-size: 2em; /* Text ka size */
+            font-weight: bold; /* Text ko bold kiya hai */
+            color: var(--light-text-color);
+        }
+
+        /* --- Contact Button --- */
+        .contact-me {
+            display: block;
+            width: 100%;
+            background-color: var(--button-color);
+            color: var(--text-color);
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: 500;
+            border-radius: var(--border-radius-full);
+            text-decoration: none;
+            margin: 20px 0;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-me:hover {
+            transform: scale(1.03);
+        }
+        
+        /* --- Social Icons --- */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-icons a {
+            color: var(--light-text-color);
+            font-size: 28px;
+            transition: opacity 0.2s;
+        }
+        
+        .social-icons a:hover {
+            opacity: 0.8;
+        }
+
+        /* --- Link List --- */
+        .links-list { list-style: none; padding: 0; margin: 0; }
+        .links-list li { margin-bottom: 15px; }
+        
+        .link-item, .about-us-header {
+            display: flex; align-items: center; background-color: var(--button-color);
+            color: var(--text-color); padding: 10px 20px;
+            border-radius: var(--border-radius-full); text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .link-item:hover { transform: scale(1.03); }
+        .link-item .icon, .about-us-header .icon {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            margin-right: 15px; font-size: 24px; flex-shrink: 0;
+        }
+        .link-item .text, .about-us-header .text { flex-grow: 1; text-align: left; font-size: 1.1em; font-weight: 500; }
+
+        /* --- About Us Dropdown --- */
+        .about-us-header { justify-content: space-between; cursor: pointer; }
+        .about-us-header .icon { background-color: #1976D2; color: white; }
+        .about-us-content {
+            background-color: rgba(255, 255, 255, 0.9); color: var(--text-color);
+            text-align: left; border-radius: 20px; margin: 0 10px;
+            max-height: 0; overflow: hidden; padding: 0 20px;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out, margin-top 0.4s ease-out;
+        }
+        .about-us-content p { margin: 0; }
+        .about-us-container.active .about-us-header { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+        .about-us-container.active .about-us-content { max-height: 500px; padding: 20px; margin-top: 5px; }
+        .about-us-container .arrow-icon { transition: transform 0.3s ease-in-out; }
+        .about-us-container.active .arrow-icon { transform: rotate(180deg); }
+
+        /* --- Specific Icon Styles --- */
+        .whatsapp-icon { background-color: #25D366; color: white; }
+        .telegram-icon { background-color: #0088cc; color: white; }
+        .instagram-icon { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: white; }
+        
+        .custom-link-icon {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+        }
+        
+        /* --- Footer Copyright --- */
+        .copyright-footer { margin-top: 40px; padding-bottom: 20px; font-size: 0.9em; color: rgba(255, 255, 255, 0.85); text-align: center; }
+
+        /* --- Contact Modal Styles --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6);
+            display: flex; justify-content: center; align-items: center; z-index: 1000;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal {
+            background: white; color: var(--text-color); padding: 25px; border-radius: var(--border-radius-medium);
+            width: 90%; max-width: 400px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(-50px); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal { transform: translateY(0); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .modal-header h2 { margin: 0; font-size: 1.4em; }
+        .modal-close-btn { font-size: 28px; border: none; background: none; cursor: pointer; color: #888; }
+        .modal-body p { margin: 0 0 25px 0; color: #666; font-size: 0.95em; }
+        .contact-info-item { display: flex; align-items: center; background-color: #f7f7f7; border: 1px solid #e0e0e0; border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+        .contact-info-item .icon { margin-right: 15px; color: #555; font-size: 22px; }
+        .contact-info-item .details { flex-grow: 1; text-align: left; }
+        .contact-info-item .details span { display: block; }
+        .contact-info-item .label { font-size: 0.8em; color: #777; }
+        .contact-info-item .value { font-weight: 500; color: var(--text-color); }
+        .copy-icon { cursor: pointer; color: #888; font-size: 22px !important; }
+        .copy-icon:hover { color: var(--text-color); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header [UPDATED] -->
+        <header class="header">
+            <span class="brand-name">psychoads.in</span>
+        </header>
+
+        <button id="contactBtn" class="contact-me">Contact me</button>
+
+        <div class="social-icons">
+            <a href="https://instagram.com/psychoads.in" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="mailto:psychoads.info@gmail.com"><i class="far fa-envelope"></i></a>
+            <a href="https://t.me/psychoads_in" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://wa.me/917549724456" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <ul class="links-list">
+            <li class="about-us-container">
+                <div class="about-us-header" id="aboutUsToggle">
+                     <div class="icon"><span class="material-icons-outlined">groups</span></div>
+                     <span class="text">About Us</span>
+                     <span class="material-icons-outlined arrow-icon">expand_more</span>
+                </div>
+                <div class="about-us-content">
+                    <p>𝐖𝐞 𝐀𝐫𝐞 𝐇𝐢𝐫𝐢𝐧𝐠 𝐈𝐧𝐬𝐭𝐚𝐠𝐫𝐚𝐦 𝐚𝐧𝐝 𝐘𝐨𝐮𝐓𝐮𝐛𝐞 𝐈𝐧𝐟𝐥𝐮𝐞𝐧𝐜𝐞𝐫 𝐟𝐨𝐫 𝐁𝐫𝐚𝐧𝐝'𝐬 𝐏𝐫𝐨𝐦𝐨𝐭𝐢𝐨𝐧 & 𝐂𝐨𝐥𝐥𝐚𝐛𝐨𝐫𝐚𝐭𝐢𝐨𝐧💰. 𝐏𝐚𝐲𝐨𝐮𝐭 𝐰𝐞𝐞𝐤𝐥𝐲 𝐀𝐜𝐜𝐨𝐫𝐝𝐢𝐧𝐠 𝐭𝐨 𝐲𝐨𝐮𝐫 𝐏𝐚𝐠𝐞 𝐄𝐧𝐠𝐚𝐠𝐞𝐦𝐞𝐧𝐭 𝐚𝐧𝐝 𝐂𝐨𝐧𝐭𝐞𝐧𝐭.</p>
+                </div>
+            </li>
+            <li>
+                <a href="https://chat.whatsapp.com/HSayfZoLYSM4OekJhQip7F?mode=ac_t" target="_blank" class="link-item">
+                    <div class="icon whatsapp-icon"><i class="fab fa-whatsapp"></i></div>
+                    <span class="text">WhatsApp Group</span>
+                    <span class="material-icons-outlined">chevron_right</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://t.me/psychoads_in" target="_blank" class="link-item">
+                    <div class="icon telegram-icon"><i class="fab fa-telegram-plane"></i></div>
+                    <span class="text">Telegram</span>
+                    <span class="material-icons-outlined">chevron_right</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://whatsapp.com/channel/0029VbApzJQ3gvWSAzbGdJ2l" target="_blank" class="link-item">
+                     <div class="icon">
+                         <img src="https://i.ibb.co/tPvLJ6jS/IMG-20250803-WA0008.jpg" alt="Channel Logo" class="custom-link-icon">
+                     </div>
+                     <span class="text">WhatsApp Channel</span>
+                     <span class="material-icons-outlined">chevron_right</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.instagram.com/psychoads.in?igsh=cG4zdG93cXF0c3Yz" target="_blank" class="link-item">
+                    <div class="icon instagram-icon"><i class="fab fa-instagram"></i></div>
+                    <span class="text">Instagram</span>
+                    <span class="material-icons-outlined">chevron_right</span>
+                </a>
+            </li>
+        </ul>
+
+        <footer class="copyright-footer">
+            all copyright reserved ©️ by psycho ads
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="contactModalOverlay">
+        <div class="modal" id="contactModal">
+            <header class="modal-header">
+                <h2>Contact me</h2>
+                <button class="modal-close-btn" id="closeModalBtn">×</button>
+            </header>
+            <div class="modal-body">
+                <p>You can contact Psycho Ads with their details provided below.</p>
+                <div class="contact-info-item">
+                    <span class="material-icons-outlined icon">email</span>
+                    <div class="details">
+                        <span class="label">Email</span>
+                        <span class="value" id="emailText">psychoads.info@gmail.com</span>
+                    </div>
+                    <span class="material-icons-outlined copy-icon" data-copy-target="emailText">content_copy</span>
+                </div>
+                <div class="contact-info-item">
+                    <span class="material-icons-outlined icon">phone</span>
+                    <div class="details">
+                        <span class="label">Phone number</span>
+                        <span class="value" id="phoneText">+91 75497 24456</span>
+                    </div>
+                    <span class="material-icons-outlined copy-icon" data-copy-target="phoneText">content_copy</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // About Us Script
+            const aboutUsToggle = document.getElementById('aboutUsToggle');
+            const aboutUsContainer = aboutUsToggle.parentElement;
+            aboutUsToggle.addEventListener('click', () => {
+                aboutUsContainer.classList.toggle('active');
+            });
+
+            // Modal Script
+            const contactBtn = document.getElementById('contactBtn');
+            const modalOverlay = document.getElementById('contactModalOverlay');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            contactBtn.addEventListener('click', () => modalOverlay.classList.add('active'));
+            const closeModal = () => modalOverlay.classList.remove('active');
+            closeModalBtn.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', (event) => {
+                if (event.target === modalOverlay) closeModal();
+            });
+
+            // Copy to Clipboard Script
+            const copyIcons = document.querySelectorAll('.copy-icon');
+            copyIcons.forEach(icon => {
+                icon.addEventListener('click', () => {
+                    const targetId = icon.getAttribute('data-copy-target');
+                    const textToCopy = document.getElementById(targetId).innerText;
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        icon.innerText = 'done';
+                        setTimeout(() => { icon.innerText = 'content_copy'; }, 1500);
+                    }).catch(err => console.error('Failed to copy: ', err));
+                });
+            });
+        });
+    </script>
+</body>
+</html>
